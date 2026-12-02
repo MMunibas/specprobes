@@ -4,9 +4,9 @@
 Wavelet (CWT) estimate of the instantaneous stretching frequency and the
 frequency-frequency correlation function (FFCF) from a dipole trajectory.
 
-Same wavelet analysis as wavelet.py. The FFCF part follows un4.py:
+Same wavelet analysis as wavelet.py. The FFCF part follows :
   - biased autocovariance (same as statsmodels acovf), not normalized (cm^-2)
-  - same model as un4.py:
+  - same model as :
         a0*cos(g0*t)*exp(-t/t0) + a1*exp(-t/t1) + a2*exp(-t/t2) + c
     with the same initial guess and bounds
   - fit from 0.005 to 8 ps, log-scale plot up to 5 ps
@@ -324,10 +324,10 @@ def extract_frequency_trajectory(time_ps, freq_cm, power, valid, affected):
 
 def calculate_ffcf(frequency, dt_ps, max_lag_ps):
     """
-    Unnormalized FFCF, C(t) = <dw(0) dw(t)> in cm^-2, as un4.py.
+    Unnormalized FFCF, C(t) = <dw(0) dw(t)> in cm^-2, as .
 
     Biased estimator (divide by N for every lag), identical to
-    statsmodels acovf(freqs, fft=True, demean=True) in un4.py.
+    statsmodels acovf(freqs, fft=True, demean=True) in .
     """
 
     delta = frequency - np.mean(frequency)
@@ -346,11 +346,11 @@ def calculate_ffcf(frequency, dt_ps, max_lag_ps):
 
 
 # ------------------------------------------------------------
-# 6. FFCF fit with the same model, start values and bounds as un4.py
+# 6. FFCF fit with the same model, start values and bounds as 
 # ------------------------------------------------------------
 
 def ffcf_model(t, a0, g0, t0, a1, t1, a2, t2, c):
-    """Damped cosine + two exponentials + offset (un4.py)."""
+    """Damped cosine + two exponentials + offset ()."""
     return (
         a0 * np.cos(g0 * t) * np.exp(-t / t0)
         + a1 * np.exp(-t / t1)
@@ -361,7 +361,7 @@ def ffcf_model(t, a0, g0, t0, a1, t1, a2, t2, c):
 
 PARAM_NAMES = ["a0", "g0", "t0", "a1", "t1", "a2", "t2", "c"]
 
-# Initial guess and bounds exactly as in un4.py.
+# Initial guess and bounds exactly as in .
 P0 = [7.0, 10.0, 0.5, 7.0, 0.01, 0.3, 8.0, 0.0]
 BOUNDS = (
     [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2, 0.0],
@@ -436,7 +436,7 @@ def save_ffcf(
         e = np.sqrt(np.diag(covariance))
 
         lines += [
-            "model (un4.py, unnormalized FFCF in cm^-2):",
+            "model (, unnormalized FFCF in cm^-2):",
             "  a0*cos(g0*t)*exp(-t/t0) + a1*exp(-t/t1) "
             "+ a2*exp(-t/t2) + c",
             f"a0 = {a0:.6f}",
@@ -524,7 +524,7 @@ def main():
 
     parser = argparse.ArgumentParser(
         description=(
-            "Wavelet ridge frequency and FFCF (un4.py model) "
+            "Wavelet ridge frequency and FFCF ( model) "
             "from consecutive dipole trajectory files."
         )
     )
